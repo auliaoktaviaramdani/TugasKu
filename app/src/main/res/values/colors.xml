@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="tk_primary">#7B61E0</color>
+    <color name="tk_primary_dark">#5B45C9</color>
+    <color name="tk_primary_light">#EFEAFF</color>
+    <color name="tk_secondary">#6C7BE8</color>
+    <color name="tk_background">#F6F4FF</color>
+    <color name="tk_surface">#FFFFFF</color>
+    <color name="tk_text_primary">#1E1B4B</color>
+    <color name="tk_text_secondary">#7C7A9B</color>
+    <color name="tk_stroke">#E6E1FA</color>
+    <color name="tk_green">#34C98B</color>
+    <color name="tk_red">#EF6B73</color>
+
+    <!-- Palet kartu tugas: accent (garis & checkbox), tint (latar), dark (teks) -->
+    <color name="tk_accent_purple">#7B61E0</color>
+    <color name="tk_tint_purple">#F1EDFF</color>
+    <color name="tk_dark_purple">#5B45C9</color>
+
+    <color name="tk_accent_blue">#4C8BF5</color>
+    <color name="tk_tint_blue">#EAF2FF</color>
+    <color name="tk_dark_blue">#2F6FDB</color>
+
+    <color name="tk_accent_green">#34C98B</color>
+    <color name="tk_tint_green">#E8F8F1</color>
+    <color name="tk_dark_green">#1E9E6A</color>
+
+    <color name="tk_accent_pink">#FF6F91</color>
+    <color name="tk_tint_pink">#FFEEF3</color>
+    <color name="tk_dark_pink">#D6456B</color>
+
+    <color name="tk_accent_orange">#FFA24C</color>
+    <color name="tk_tint_orange">#FFF3E6</color>
+    <color name="tk_dark_orange">#C9741A</color>
+
+    <color name="tk_accent_teal">#2BB5C9</color>
+    <color name="tk_tint_teal">#E6F7FA</color>
+    <color name="tk_dark_teal">#178EA1</color>
+    <color name="tk_field">#F3F0FF</color>
+    <color name="tk_border">#DCD6F2</color>
+</resources>
