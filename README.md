@@ -39,11 +39,18 @@ Aplikasi Android untuk mencatat dan memantau tugas kuliah. Data tugas disimpan d
 
 ## Tampilan Aplikasi
 
-| Login | Registrasi | Halaman Utama |
-| --- | --- | --- |
-| ![Login](screenshots/login.png) | ![Registrasi](screenshots/register.png) | ![Utama](screenshots/main.png) |
-
----
+<table>
+  <tr>
+    <th align="center">Login</th>
+    <th align="center">Registrasi</th>
+    <th align="center">Halaman Utama</th>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/login.png" width="220" height="463" alt="Login"></td>
+    <td align="center"><img src="screenshots/register.png" width="220" height="463" alt="Registrasi"></td>
+    <td align="center"><img src="screenshots/halaman-utama.png" width="220" height="463" alt="Halaman Utama"></td>
+  </tr>
+</table>
 
 ## Teknologi
 
