@@ -1,4 +1,7 @@
-<resources>
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ===== Tema Utama TugasKu ===== -->
     <style name="Theme.TugasKu" parent="Theme.Material3.Light.NoActionBar">
         <item name="colorPrimary">@color/tk_primary</item>
         <item name="colorOnPrimary">@color/white</item>
@@ -16,7 +19,7 @@
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
 
-        <!-- Font Poppins untuk semua text appearance Material (chip, dialog, tombol, dll.) -->
+        <!-- Font Poppins untuk Material Text Appearance -->
         <item name="textAppearanceHeadlineSmall">@style/TextAppearance.TugasKu.HeadlineSmall</item>
         <item name="textAppearanceTitleLarge">@style/TextAppearance.TugasKu.TitleLarge</item>
         <item name="textAppearanceTitleMedium">@style/TextAppearance.TugasKu.TitleMedium</item>
@@ -32,43 +35,52 @@
         <item name="textInputStyle">@style/Widget.TugasKu.TextInput</item>
     </style>
 
-    <!-- ===== Text appearance berfont Poppins ===== -->
+    <!-- ===== Text Appearance Poppins ===== -->
     <style name="TextAppearance.TugasKu.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.TitleMedium" parent="TextAppearance.Material3.TitleMedium">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.TitleSmall" parent="TextAppearance.Material3.TitleSmall">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.BodyLarge" parent="TextAppearance.Material3.BodyLarge">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.BodyMedium" parent="TextAppearance.Material3.BodyMedium">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.BodySmall" parent="TextAppearance.Material3.BodySmall">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.LabelLarge" parent="TextAppearance.Material3.LabelLarge">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.LabelMedium" parent="TextAppearance.Material3.LabelMedium">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
     </style>
+
     <style name="TextAppearance.TugasKu.LabelSmall" parent="TextAppearance.Material3.LabelSmall">
         <item name="android:fontFamily">@font/poppins</item>
         <item name="fontFamily">@font/poppins</item>
@@ -84,7 +96,7 @@
         <item name="android:fontFamily">@font/poppins</item>
     </style>
 
-    <!-- ===== Input halaman login dan register ===== -->
+    <!-- ===== Input Login dan Register ===== -->
     <style name="Widget.TugasKu.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxCornerRadiusTopStart">14dp</item>
         <item name="boxCornerRadiusTopEnd">14dp</item>
@@ -97,7 +109,7 @@
         <item name="android:textColorHint">@color/tk_text_secondary</item>
     </style>
 
-    <!-- ===== Input dialog tambah/edit: putih dengan border tipis, ungu saat fokus ===== -->
+    <!-- ===== Input Dialog Tambah/Edit ===== -->
     <style name="Widget.TugasKu.TextInput.Field" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="boxBackgroundColor">@color/white</item>
         <item name="boxCornerRadiusTopStart">14dp</item>
@@ -111,7 +123,7 @@
         <item name="android:textColorHint">@color/tk_text_secondary</item>
     </style>
 
-    <!-- ===== Chip filter ===== -->
+    <!-- ===== Chip Filter ===== -->
     <style name="Widget.TugasKu.Chip" parent="Widget.Material3.Chip.Filter">
         <item name="chipBackgroundColor">@color/chip_bg</item>
         <item name="android:textColor">@color/chip_text</item>
@@ -122,9 +134,21 @@
         <item name="android:textAppearance">@style/TextAppearance.TugasKu.LabelLarge</item>
     </style>
 
-    <!-- ===== FAB bulat penuh ===== -->
+    <!-- ===== FAB Bulat Penuh ===== -->
     <style name="Shape.TugasKu.Circle" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">50%</item>
     </style>
+
+    <!-- ===== Tema Splash Screen ===== -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/white</item>
+        <item name="android:windowSplashScreenBackground" tools:targetApi="s">@color/white</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@android:color/transparent</item>
+        <item name="android:windowSplashScreenAnimatedIcon" tools:targetApi="s">@android:color/transparent</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.TugasKu</item>
+    </style>
+
 </resources>
