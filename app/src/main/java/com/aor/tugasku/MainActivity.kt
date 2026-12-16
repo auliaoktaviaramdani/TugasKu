@@ -13,10 +13,12 @@ import android.os.Bundle
 import android.util.Log
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.ViewGroup
 import android.view.View
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
 import android.widget.ImageButton
+import android.widget.LinearLayout
 import android.widget.ImageView
 import android.widget.PopupMenu
 import android.widget.ProgressBar
@@ -27,6 +29,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -88,62 +91,26 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
 
-        // Memasang Splash Screen sebelum super.onCreate()
-        val splashScreen = installSplashScreen()
+        // Splash bawaan sistem (latar putih polos). WAJIB sebelum super.onCreate()
+        installSplashScreen()
 
         super.onCreate(savedInstanceState)
 
-        auth = FirebaseAuth.getInstance()
-        val currentUser = auth.currentUser
-        val needLogin = currentUser == null
-
-        // Animasi logo saat Splash Screen keluar
-        splashScreen.setOnExitAnimationListener { splashScreenView ->
-
-            // Setelah animasi selesai: buang splash, lalu ke Login jika belum login
-            fun finishSplash() {
-                splashScreenView.remove()
-                if (needLogin) navigateToLogin()
-            }
-
-            val root = splashScreenView.view as? FrameLayout
-            if (root == null) {
-                finishSplash()
-                return@setOnExitAnimationListener
-            }
-
-            // Logo dipasang sendiri (tidak bergantung pada iconView,
-            // karena di Android 12+ iconView bukan ImageView)
-            val size = (160 * resources.displayMetrics.density).toInt()
-            val logo = ImageView(this).apply {
-                setImageResource(R.mipmap.ic_launcher)
-                layoutParams = FrameLayout.LayoutParams(size, size, Gravity.CENTER)
-                scaleX = 0.1f
-                scaleY = 0.1f
-            }
-            root.addView(logo)
-
-            // Animasi membesar dengan efek memantul
-            logo.animate()
-                .scaleX(1f)
-                .scaleY(1f)
-                .setDuration(600)
-                .setInterpolator(OvershootInterpolator(1.5f))
-                .withEndAction {
-                    // Tahan sebentar agar logo terlihat, lalu tutup splash
-                    logo.postDelayed({ finishSplash() }, 300)
-                }
-                .start()
-        }
-
         enableEdgeToEdge()
 
+        auth = FirebaseAuth.getInstance()
+        val currentUser = auth.currentUser
+
         if (currentUser == null) {
-            // Pindah ke Login dilakukan setelah animasi splash selesai
+            // Belum login: mainkan animasi logo dulu, baru pindah ke Login
+            playLogoAnimation(fadeOut = false) { navigateToLogin() }
             return
         }
 
         setContentView(R.layout.activity_main)
+
+        // Animasi logo di atas layar utama, lalu hilang perlahan
+        playLogoAnimation(fadeOut = true) { }
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -650,6 +617,97 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
             }
+    }
+
+    // ---------- ANIMASI LOGO SPLASH ----------
+    // Overlay putih + logo membesar (memantul) + tulisan nama aplikasi.
+    // Dibuat sebagai view biasa agar tampil konsisten di semua HP/versi Android.
+    private fun playLogoAnimation(fadeOut: Boolean, onEnd: () -> Unit) {
+        val density = resources.displayMetrics.density
+
+        val overlay = FrameLayout(this).apply {
+            setBackgroundColor(Color.WHITE)
+            isClickable = true
+        }
+
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+        }
+
+        val logoSize = (220 * density).toInt()
+        val logo = ImageView(this).apply {
+            setImageResource(R.mipmap.ic_launcher_foreground)
+            scaleX = 0.1f
+            scaleY = 0.1f
+            alpha = 0f
+        }
+
+        val title = TextView(this).apply {
+            text = getString(R.string.app_name)
+            textSize = 24f
+            setTextColor(ContextCompat.getColor(this@MainActivity, R.color.tk_primary_dark))
+            typeface = ResourcesCompat.getFont(this@MainActivity, R.font.poppins_bold)
+            alpha = 0f
+        }
+
+        content.addView(logo, LinearLayout.LayoutParams(logoSize, logoSize))
+        content.addView(
+            title,
+            LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = (-12 * density).toInt() }
+        )
+        overlay.addView(
+            content,
+            FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.CENTER
+            )
+        )
+
+        addContentView(
+            overlay,
+            ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        )
+
+        // Tulisan muncul perlahan setelah logo mulai membesar
+        title.animate()
+            .alpha(1f)
+            .setStartDelay(350)
+            .setDuration(500)
+            .start()
+
+        // Logo membesar dengan efek memantul
+        logo.animate()
+            .alpha(1f)
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(800)
+            .setInterpolator(OvershootInterpolator(1.5f))
+            .withEndAction {
+                // Tahan sebentar agar logo terlihat jelas
+                logo.postDelayed({
+                    if (fadeOut) {
+                        overlay.animate()
+                            .alpha(0f)
+                            .setDuration(300)
+                            .withEndAction {
+                                (overlay.parent as? ViewGroup)?.removeView(overlay)
+                                onEnd()
+                            }
+                            .start()
+                    } else {
+                        onEnd()
+                    }
+                }, 700)
+            }
+            .start()
     }
 
     // ---------- NAVIGASI LOGIN ----------
